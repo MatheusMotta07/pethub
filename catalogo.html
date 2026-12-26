@@ -196,17 +196,17 @@
       el.innerHTML = lista.map(({ catalogoItem: ci, minPreco, count }) => `
         <div class="card item-card">
           <div class="partner-meta">
-            <span class="badge">${ci.categoria}</span>
+            <span class="badge">${esc(ci.categoria)}</span>
             <span class="badge">${ci.tipo === "produto" ? "Produto" : "Serviço"}</span>
           </div>
-          <h4 style="margin:4px 0;">${ci.nome}</h4>
-          <p style="margin:0; color:var(--ink-soft); font-size:0.9rem;">${ci.descricao_padrao || ""}</p>
+          <h4 style="margin:4px 0;">${esc(ci.nome)}</h4>
+          <p style="margin:0; color:var(--ink-soft); font-size:0.9rem;">${esc(ci.descricao_padrao)}</p>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
             <div>
               <span class="price">A partir de ${formatMoney(minPreco)}</span>
               <div style="font-size:0.78rem; color:var(--ink-soft);">${count} parceiro(s) com esse filtro</div>
             </div>
-            <button class="btn btn-primary btn-pedir-item" data-catalogo-item-id="${ci.id}" data-tipo="${ci.tipo}" data-nome="${ci.nome}" data-preco="${minPreco}">
+            <button class="btn btn-primary btn-pedir-item" data-catalogo-item-id="${ci.id}" data-tipo="${ci.tipo}" data-nome="${esc(ci.nome)}" data-preco="${minPreco}">
               ${ci.tipo === "produto" ? "Pedir" : "Agendar"}
             </button>
           </div>
@@ -271,15 +271,15 @@
         return;
       }
       el.innerHTML = lista.map((p) => `
-        <a class="card partner-card" data-tipo="${p.tipo_negocio}" href="parceiro.html?id=${p.id}">
-          <h3>${p.nome_fantasia}</h3>
+        <a class="card partner-card" data-tipo="${esc(p.tipo_negocio)}" href="parceiro.html?id=${p.id}">
+          <h3>${esc(p.nome_fantasia)}</h3>
           <div class="partner-meta">
-            <span class="badge">${TIPO_NEGOCIO_LABELS[p.tipo_negocio] || p.tipo_negocio}</span>
+            <span class="badge">${esc(TIPO_NEGOCIO_LABELS[p.tipo_negocio] || p.tipo_negocio)}</span>
             ${p.verificado ? `<span class="badge verificado">${ICONS.check} Verificado</span>` : ""}
           </div>
-          <p style="color:var(--ink-soft); font-size:0.9rem; margin:0;">${p.descricao || ""}</p>
+          <p style="color:var(--ink-soft); font-size:0.9rem; margin:0;">${esc(p.descricao)}</p>
           <div class="partner-meta">
-            <span>${ICONS.pin} ${p.bairro || p.cidade}</span>
+            <span>${ICONS.pin} ${esc(p.bairro || p.cidade)}</span>
             ${ratingLabel(p.nota_media, p.total_avaliacoes)}
           </div>
         </a>
@@ -332,7 +332,7 @@
       if (itemSelecionado.tipo === "servico") {
         const { data: pets } = await window.sb.from("pets").select("id, nome").eq("tutor_id", profile.id);
         const select = document.getElementById("pet-select");
-        select.innerHTML = (pets || []).map((p) => `<option value="${p.id}">${p.nome}</option>`).join("")
+        select.innerHTML = (pets || []).map((p) => `<option value="${p.id}">${esc(p.nome)}</option>`).join("")
           || `<option value="">Cadastre um pet no seu perfil primeiro</option>`;
       }
 

@@ -82,14 +82,14 @@
       }
       parceiro = data;
       document.getElementById("cabecalho-parceiro").innerHTML = `
-        <h1 style="margin:0 0 6px;">${parceiro.nome_fantasia}</h1>
+        <h1 style="margin:0 0 6px;">${esc(parceiro.nome_fantasia)}</h1>
         <div class="partner-meta" style="margin-bottom:8px;">
-          <span class="badge">${TIPO_NEGOCIO_LABELS[parceiro.tipo_negocio] || parceiro.tipo_negocio}</span>
+          <span class="badge">${esc(TIPO_NEGOCIO_LABELS[parceiro.tipo_negocio] || parceiro.tipo_negocio)}</span>
           ${parceiro.verificado ? `<span class="badge verificado">${ICONS.check} Verificado</span>` : ""}
           ${ratingLabel(parceiro.nota_media, parceiro.total_avaliacoes)}
         </div>
-        <p style="margin:0 0 6px; color:var(--ink-soft);">${parceiro.descricao || ""}</p>
-        <p style="margin:0; color:var(--ink-soft);">${ICONS.pin} ${parceiro.bairro || ""}, ${parceiro.cidade}</p>
+        <p style="margin:0 0 6px; color:var(--ink-soft);">${esc(parceiro.descricao)}</p>
+        <p style="margin:0; color:var(--ink-soft);">${ICONS.pin} ${esc(parceiro.bairro)}, ${esc(parceiro.cidade)}</p>
       `;
     }
 
@@ -113,12 +113,12 @@
             <span class="badge">${item.tipo === "produto" ? "Produto" : "Serviço"}</span>
             <span>${ICONS.clock} ${item.tipo === "produto" ? "Entrega em até " + item.prazo_horas + "h" : "Duração ~" + item.prazo_horas + "h"}</span>
           </div>
-          <h4 style="margin:4px 0;">${item.nome}</h4>
-          <p style="margin:0; color:var(--ink-soft); font-size:0.9rem;">${item.descricao || ""}</p>
+          <h4 style="margin:4px 0;">${esc(item.nome)}</h4>
+          <p style="margin:0; color:var(--ink-soft); font-size:0.9rem;">${esc(item.descricao)}</p>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
             <span class="price">${formatMoney(item.preco)}</span>
             ${item.catalogo_item_id
-              ? `<button class="btn btn-primary btn-pedir" data-id="${item.id}" data-tipo="${item.tipo}" data-nome="${item.nome}" data-preco="${item.preco}" data-catalogo-item-id="${item.catalogo_item_id}">
+              ? `<button class="btn btn-primary btn-pedir" data-id="${item.id}" data-tipo="${item.tipo}" data-nome="${esc(item.nome)}" data-preco="${item.preco}" data-catalogo-item-id="${item.catalogo_item_id}">
                   ${item.tipo === "produto" ? "Pedir" : "Agendar"}
                 </button>`
               : `<span class="badge recusado">Indisponível pra pedido</span>`}
@@ -148,7 +148,7 @@
       el.innerHTML = avals.map((a) => `
         <div style="border-bottom:1px solid #f5e9d6; padding:10px 0;">
           <div class="stars">${starString(a.nota)}</div>
-          <p style="margin:4px 0 0; font-size:0.9rem;">${a.comentario || ""}</p>
+          <p style="margin:4px 0 0; font-size:0.9rem;">${esc(a.comentario)}</p>
           <p style="margin:2px 0 0; font-size:0.75rem; color:var(--ink-soft);">${formatDate(a.created_at)}</p>
         </div>
       `).join("");
@@ -188,7 +188,7 @@
       if (itemSelecionado.tipo === "servico") {
         const { data: pets } = await window.sb.from("pets").select("id, nome").eq("tutor_id", profile.id);
         const select = document.getElementById("pet-select");
-        select.innerHTML = (pets || []).map((p) => `<option value="${p.id}">${p.nome}</option>`).join("")
+        select.innerHTML = (pets || []).map((p) => `<option value="${p.id}">${esc(p.nome)}</option>`).join("")
           || `<option value="">Cadastre um pet no seu perfil primeiro</option>`;
       }
 

@@ -1,6 +1,19 @@
 // Helpers compartilhados: toast, formatação, navbar e guarda de sessão.
 // Requer que supabase-client.js já tenha rodado (window.sb disponível).
 
+// Escapa texto vindo do banco (nomes de parceiro/item/pet, comentários de
+// avaliação etc.) antes de inserir em innerHTML, pra evitar XSS armazenado:
+// qualquer usuário pode cadastrar esses campos com conteúdo arbitrário.
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
 function showToast(message, type = "") {
   let el = document.getElementById("app-toast");
   if (!el) {
@@ -194,7 +207,7 @@ async function renderNavbar(activePage) {
   }
 
   const rightSide = profile
-    ? `<span class="user-chip">${profile.nome} · ${profile.tipo === "parceiro" ? "parceiro" : "tutor"}</span>
+    ? `<span class="user-chip">${esc(profile.nome)} · ${profile.tipo === "parceiro" ? "parceiro" : "tutor"}</span>
        <button class="btn-ghost" id="btn-logout">Sair</button>`
     : `<a href="auth.html" class="btn btn-primary">Entrar</a>`;
 
