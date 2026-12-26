@@ -161,7 +161,7 @@
 
     function avatarPet(pet) {
       return pet.foto_url
-        ? `<img class="pet-avatar" src="${pet.foto_url}" alt="Foto de ${pet.nome}" />`
+        ? `<img class="pet-avatar" src="${pet.foto_url}" alt="Foto de ${esc(pet.nome)}" />`
         : `<div class="pet-avatar pet-avatar-placeholder">${ICONS.paw}</div>`;
     }
 
@@ -184,7 +184,7 @@
                   <div class="field-row">
                     <div>
                       <label for="edit-nome-${pet.id}">Nome</label>
-                      <input type="text" id="edit-nome-${pet.id}" value="${pet.nome}" />
+                      <input type="text" id="edit-nome-${pet.id}" value="${esc(pet.nome)}" />
                     </div>
                     <div>
                       <label for="edit-especie-${pet.id}">Espécie</label>
@@ -198,7 +198,7 @@
                   <div class="field-row">
                     <div>
                       <label for="edit-raca-${pet.id}">Raça</label>
-                      <input type="text" id="edit-raca-${pet.id}" value="${pet.raca || ""}" />
+                      <input type="text" id="edit-raca-${pet.id}" value="${esc(pet.raca)}" />
                     </div>
                     <div>
                       <label for="edit-nascimento-${pet.id}">Data de nascimento</label>
@@ -206,11 +206,11 @@
                     </div>
                   </div>
                   <label for="edit-vacinas-${pet.id}">Vacinas</label>
-                  <textarea id="edit-vacinas-${pet.id}" placeholder="Ex: V10 em 10/2026, antirrábica em 11/2026">${pet.vacinas || ""}</textarea>
+                  <textarea id="edit-vacinas-${pet.id}" placeholder="Ex: V10 em 10/2026, antirrábica em 11/2026">${esc(pet.vacinas)}</textarea>
                   <label for="edit-alergias-${pet.id}">Alergias</label>
-                  <textarea id="edit-alergias-${pet.id}" placeholder="Ex: alergia a frango">${pet.alergias || ""}</textarea>
+                  <textarea id="edit-alergias-${pet.id}" placeholder="Ex: alergia a frango">${esc(pet.alergias)}</textarea>
                   <label for="edit-rotina-${pet.id}">Rotina</label>
-                  <textarea id="edit-rotina-${pet.id}" placeholder="Ex: passeio 2x ao dia, ração às 8h e 18h">${pet.rotina || ""}</textarea>
+                  <textarea id="edit-rotina-${pet.id}" placeholder="Ex: passeio 2x ao dia, ração às 8h e 18h">${esc(pet.rotina)}</textarea>
                   <label for="edit-foto-${pet.id}">Trocar foto (opcional)</label>
                   <input type="file" id="edit-foto-${pet.id}" accept="image/*" />
                   <div style="display:flex; gap:6px; margin-top:10px;">
@@ -228,16 +228,16 @@
               ${avatarPet(pet)}
               <div style="flex:1; min-width:0;">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
-                  <h4 style="margin:0 0 4px;">${pet.nome} <span class="badge">${pet.especie}</span></h4>
+                  <h4 style="margin:0 0 4px;">${esc(pet.nome)} <span class="badge">${esc(pet.especie)}</span></h4>
                   <div style="display:flex; gap:6px; flex-shrink:0;">
                     <button class="btn btn-secondary btn-editar-pet" data-id="${pet.id}">Editar</button>
                     <button class="btn btn-danger btn-excluir-pet" data-id="${pet.id}">Excluir</button>
                   </div>
                 </div>
-                <p style="margin:0; font-size:0.85rem; color:var(--ink-soft);">${pet.raca || ""} ${pet.data_nascimento ? "· nasc. " + formatDate(pet.data_nascimento) : ""}</p>
-                ${pet.vacinas ? `<p style="margin:6px 0 0; font-size:0.85rem;"><strong>Vacinas:</strong> ${pet.vacinas}</p>` : ""}
-                ${pet.alergias ? `<p style="margin:2px 0 0; font-size:0.85rem;"><strong>Alergias:</strong> ${pet.alergias}</p>` : ""}
-                ${pet.rotina ? `<p style="margin:2px 0 0; font-size:0.85rem;"><strong>Rotina:</strong> ${pet.rotina}</p>` : ""}
+                <p style="margin:0; font-size:0.85rem; color:var(--ink-soft);">${esc(pet.raca)} ${pet.data_nascimento ? "· nasc. " + formatDate(pet.data_nascimento) : ""}</p>
+                ${pet.vacinas ? `<p style="margin:6px 0 0; font-size:0.85rem;"><strong>Vacinas:</strong> ${esc(pet.vacinas)}</p>` : ""}
+                ${pet.alergias ? `<p style="margin:2px 0 0; font-size:0.85rem;"><strong>Alergias:</strong> ${esc(pet.alergias)}</p>` : ""}
+                ${pet.rotina ? `<p style="margin:2px 0 0; font-size:0.85rem;"><strong>Rotina:</strong> ${esc(pet.rotina)}</p>` : ""}
               </div>
             </div>
           </div>

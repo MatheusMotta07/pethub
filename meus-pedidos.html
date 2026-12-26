@@ -75,16 +75,16 @@
       el.innerHTML = data.map((p) => `
         <div class="pedido-row">
           <div>
-            <strong>${p.itens ? p.itens.nome : p.nome_item}</strong>
+            <strong>${esc(p.itens ? p.itens.nome : p.nome_item)}</strong>
             <div style="font-size:0.85rem; color:var(--ink-soft);">
-              ${p.parceiros ? p.parceiros.nome_fantasia : "Procurando parceiro disponível..."}
-              ${p.tipo === "servico" ? " · " + (p.pets ? p.pets.nome : "-") + " · " + formatDateTime(p.horario_agendado) : ""}
+              ${esc(p.parceiros ? p.parceiros.nome_fantasia : "Procurando parceiro disponível...")}
+              ${p.tipo === "servico" ? " · " + esc(p.pets ? p.pets.nome : "-") + " · " + formatDateTime(p.horario_agendado) : ""}
               ${p.tipo === "produto" ? " · qtd " + p.quantidade : ""}
               · ${p.valor_total != null ? formatMoney(p.valor_total) : "~" + formatMoney(p.preco_referencia)}
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
-            <span class="badge ${p.status}">${STATUS_LABELS[p.status] || p.status}</span>
+            <span class="badge ${esc(p.status)}">${esc(STATUS_LABELS[p.status] || p.status)}</span>
             ${p.status === "concluido" ? `<button class="btn btn-secondary btn-avaliar" data-id="${p.id}">Avaliar</button>` : ""}
           </div>
         </div>
